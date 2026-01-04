@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClaimGuard - Sign In</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* Base */
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F9FAFB;
+      font-family: 'Roboto', sans-serif;
+      color: #111827;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      opacity: 0;
+      animation: fadeInBody 0.8s ease forwards;
+    }
+    @keyframes fadeInBody { to { opacity: 1; } }
+
+    /* Card container */
+    .form-container {
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+      padding: 40px 30px;
+      margin: 40px auto;
+      max-width: 720px;
+      transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+      animation: fadeInUp 0.7s ease forwards;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+    .form-container:hover { transform: translateY(-3px); }
+
+    /* Logo */
+    .navbar-image {
+      width: 56px; height: 56px;
+      transition: transform 0.3s ease;
+    }
+    .navbar-image:hover { transform: rotate(-5deg) scale(1.08); }
+    .logo-heading {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0F4C81;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+    .logo-heading:hover { transform: scale(1.04); }
+
+    /* Heading */
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, #2563EB, #3B82F6, #0F4C81);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradientWave 6s ease infinite;
+      margin-bottom: 6px;
+    }
+    @keyframes gradientWave {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    .text-muted { color: #6B7280 !important; }
+
+    /* Inputs */
+    .form-group { margin-bottom: 20px; }
+    .form-control {
+      border-radius: 8px;
+      transition: box-shadow 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+    }
+    .form-control:focus {
+      border-color: #2563EB;
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.35);
+      transform: scale(1.01);
+    }
+
+    /* Dark mode toggle button */
+    #darkModeToggle {
+      background-color: #F3F4F6;
+      color: #0F4C81;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      animation: toggleFadeIn 0.7s ease forwards;
+      opacity: 0;
+      transform: translateY(-8px);
+      cursor: pointer;
+    }
+    @keyframes toggleFadeIn { to { opacity: 1; transform: translateY(0); } }
+    #darkModeToggle:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    /* Ripple on click */
+    #darkModeToggle::after {
+      content: "";
+      position: absolute;
+      background: rgba(0,0,0,0.08);
+      border-radius: 50%;
+      width: 110px; height: 110px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      transition: transform 0.5s, opacity 0.9s;
+      pointer-events: none;
+    }
+    #darkModeToggle:active::after {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      transition: 0s;
+    }
+
+    /* Sign in button */
+    .btn-primary {
+      background: linear-gradient(270deg, #2563EB, #3B82F6);
+      border: none;
+      border-radius: 8px;
+      padding: 12px 32px;
+      font-weight: 500;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.28);
+    }
+
+    /* Dark mode palette */
+    body.dark-mode { background-color: #111827; color: #E5E7EB; }
+    body.dark-mode .form-container { background-color: #1F2937; box-shadow: 0 8px 30px rgba(0,0,0,0.6); }
+    body.dark-mode .logo-heading { color: #60A5FA; text-shadow: 0 0 6px rgba(96,165,250,0.35); }
+    body.dark-mode h1 {
+      background: linear-gradient(90deg, #60A5FA, #3B82F6);
+      background-clip:text;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    body.dark-mode label { color: #D1D5DB; }
+    body.dark-mode .text-muted { color: #A1A1AA !important; }
+    body.dark-mode .form-control { background-color: #1F2937; color: #E5E7EB; border-color: #374151; }
+    body.dark-mode .form-control::placeholder { color: #9CA3AF; }
+    body.dark-mode #darkModeToggle { background-color: #1F2937; color: #60A5FA; box-shadow: 0 2px 6px rgba(255,255,255,0.1); }
+    body.dark-mode #darkModeToggle:hover { background-color: #374151; }
+    body.dark-mode .btn-primary { text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
+
+    /* Toast */
+    .toast-message {
+      position: fixed;
+      top: 20px; left: 50%;
+      transform: translateX(-50%);
+      background: #0F4C81;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      z-index: 9999;
+      font-weight: 600;
+      animation: toastIn 0.3s ease forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, -6px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    body.dark-mode .toast-message { background: #2563EB; }
+    
+
+  </style>
+</head>
+
+<body>
+  <div class="container" >
+    <div class="form-container">
+      <!-- Dark mode toggle -->
+      <div class="text-right mb-3">
+        <button id="darkModeToggle" aria-label="Toggle dark mode">🌙 Toggle Dark Mode</button>
+      </div>
+
+      <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center mb-3" href="#" aria-label="ClaimGuard homepage">
+        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/navbar-logo-img.png" class="navbar-image" alt="ClaimGuard Logo"/>
+        <span class="logo-heading ml-2">ClaimGuard</span>
+      </a>
+
+      <!-- Heading -->
+      <h1>Welcome back</h1>
+      <p class="text-muted">Sign in to your account</p>
+
+      <!-- Form -->
+      <form onsubmit="event.preventDefault(); showSigninToast();">
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label for="inputEmail4">Email</label>
+            <input type="email" class="form-control" id="inputEmail4" placeholder="name@example.com" required>
+          </div>
+          <div class="form-group col-md-6">
+            <label for="inputPassword4">Password</label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="inputPassword4" placeholder="Enter your password" required>
+              <div class="input-group-append">
+                <button class="btn btn-outline-secondary" type="button" onclick="togglePassword(this)" aria-label="Toggle password visibility">Show</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="rememberMe">
+            <label class="form-check-label" for="rememberMe">Remember me</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Dark mode toggle
+    const toggle = document.getElementById('darkModeToggle');
+    toggle.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark-mode');
+      toggle.textContent = isDark ? "☀️ Toggle Light Mode" : "🌙 Toggle Dark Mode";
+      toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    });
+
+    // Password show/hide
+    function togglePassword(btn) {
+      const input = document.getElementById('inputPassword4');
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? 'Hide' : 'Show';
+    }
+
+    // Sign-in toast feedback
+    function showSigninToast() {
+      const toast = document.createElement('div');
+      toast.className = 'toast-message';
+      toast.textContent = '✅ Signed in successfully!';
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translate(-50%, -6px)';
+        setTimeout(() => toast.remove(), 250);
+      }, 1800);
+    }
+  </script>
+</body>
+</html>
+

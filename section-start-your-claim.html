@@ -1,0 +1,336 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClaimGuard - Create Account</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"/>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #F9FAFB;
+      font-family: 'Roboto', sans-serif;
+      opacity: 0;
+      animation: pageFade 1s ease forwards;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      color: #111827;
+    }
+
+    @keyframes pageFade { to { opacity: 1; } }
+
+    /* Dark mode styles */
+    body.dark-mode {
+      background-color: #111827;
+      color: #F9FAFB;
+    }
+
+    body.dark-mode .form-container {
+      background-color: #1F2937;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    body.dark-mode h1 {
+      background: linear-gradient(90deg, #60A5FA, #3B82F6);
+      background-clip:text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Container card */
+    .form-container {
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      padding: 40px 30px;
+      margin: 40px auto;
+      max-width: 640px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s ease forwards;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.4s ease;
+    }
+
+    .form-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Logo */
+    .navbar-image { width: 60px; height: 60px; transition: transform 0.3s ease; }
+    .navbar-image:hover { transform: rotate(-5deg) scale(1.1); }
+.logo-heading {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0F4C81;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+#darkModeToggle {
+  background-color: #F3F4F6;
+  color: #0F4C81;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+#darkModeToggle:hover {
+  background-color: #E5E7EB;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+body.dark-mode #darkModeToggle {
+  background-color: #1F2937;
+  color: #60A5FA;
+  box-shadow: 0 2px 6px rgba(255,255,255,0.1);
+}
+
+body.dark-mode #darkModeToggle:hover {
+  background-color: #374151;
+}
+
+
+    body.dark-mode .logo-heading {
+  color: #60A5FA;
+  text-shadow: 0 0 6px rgba(96, 165, 250, 0.4);
+}
+
+    .logo-heading:hover { transform: scale(1.05); }
+
+    /* Heading with gradient shimmer */
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, #0F4C81, #3C6E99);
+      background-clip:text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 6s ease infinite;
+      margin-bottom: 6px;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .text-muted { color: #6B7280 !important; }
+
+    /* Form fields */
+    .form-group { margin-bottom: 24px; }
+
+    .form-control:focus {
+      border-color: #2563EB;
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.4);
+      transform: scale(1.01);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    body.dark-mode .btn-gradient {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+body.dark-mode {
+  color: #E5E7EB;
+}
+
+body.dark-mode .form-control {
+  background-color: #1F2937;
+  color: #E5E7EB;
+  border-color: #374151;
+}
+
+body.dark-mode .form-control::placeholder {
+  color: #9CA3AF;
+}
+
+body.dark-mode label {
+  color: #D1D5DB;
+}
+
+body.dark-mode .text-muted {
+  color: #A1A1AA !important;
+}
+
+body.dark-mode .btn-gradient {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+
+    /* Gradient button with hover lift */
+    .btn-gradient {
+      background: linear-gradient(270deg, #2563EB, #3B82F6);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 40px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
+    }
+
+    /* Links */
+    .text-muted-link { color: #A9A9A9; }
+
+    .text-muted-link a {
+      color: #0F4C81;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .text-muted-link a:hover {
+      color: #2563EB;
+      text-decoration: underline;
+    }
+
+    body.dark-mode .text-muted-link a {
+      color: #60A5FA;
+    }
+    #darkModeToggle {
+  background-color: #F3F4F6;
+  color: #0F4C81;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  animation: toggleFadeIn 0.8s ease forwards;
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+@keyframes toggleFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#darkModeToggle:hover {
+  background-color: #E5E7EB;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Ripple effect on click */
+#darkModeToggle::after {
+  content: "";
+  position: absolute;
+  background: rgba(0,0,0,0.1);
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform 0.5s, opacity 1s;
+  pointer-events: none;
+}
+
+#darkModeToggle:active::after {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  transition: 0s;
+}
+
+/* Dark mode variant */
+body.dark-mode #darkModeToggle {
+  background-color: #1F2937;
+  color: #60A5FA;
+  box-shadow: 0 2px 6px rgba(255,255,255,0.1);
+}
+
+body.dark-mode #darkModeToggle:hover {
+  background-color: #374151;
+}
+
+  </style>
+</head>
+
+<body>
+  <div id="section-start-your-claim" class="container">
+    <div class="form-container">
+      <!-- Dark mode toggle -->
+      <div class="text-right mb-3">
+        <button id="darkModeToggle" class="btn btn-outline-secondary">🌙 Toggle Dark Mode</button>
+      </div>
+
+      <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center mb-3" aria-label="ClaimGuard homepage" href="#">
+        <img src="https://d2clawv67efefq.cloudfront.net/ccbp-responsive-website/navbar-logo-img.png" class="navbar-image" alt="ClaimGuard Logo"/>
+        <span class="logo-heading ml-2">ClaimGuard</span>
+      </a>
+
+      <!-- Heading -->
+      <h1>Create your account</h1>
+      <p class="text-muted">Start managing your claims today.</p>
+
+      <!-- Form -->
+      <form onsubmit="event.preventDefault(); alert('🎉 Account created successfully!');">
+        <div class="form-group mt-4">
+          <label for="fullName">Full Name</label>
+          <input type="text" class="form-control" id="fullName" placeholder="John Doe" aria-label="Full Name" required/>
+        </div>
+        <div class="form-group">
+          <label for="emailAddress">Email address</label>
+          <input type="email" class="form-control" id="emailAddress" placeholder="name@example.com" aria-label="Email address" required/>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="password" placeholder="Enter your password" aria-label="Password" required/>
+            <div class="input-group-append">
+              <button class="btn btn-outline-secondary" type="button" onclick="togglePassword(this)">Show</button>
+            </div>
+          </div>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="btn-gradient">Create Account</button>
+        </div>
+        <p class="text-center text-muted-link mt-3">Already have an account? <a href="section-sign-in-to-dashboard.html">Sign in</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    function togglePassword(btn) {
+      const input = document.getElementById('password');
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? 'Hide' : 'Show';
+    }
+
+    const toggle = document.getElementById('darkModeToggle');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      toggle.textContent = document.body.classList.contains('dark-mode') 
+        ? "☀️ Toggle Light Mode" 
+        : "🌙 Toggle Dark Mode";
+    });
+  </script>
+</body>
+</html>
+
+
